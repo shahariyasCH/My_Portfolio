@@ -56,8 +56,12 @@ export default function Navbar({
       <div className="max-w-5xl mx-auto px-5 sm:px-8 flex items-center justify-between">
         {/* Brand */}
         <Link href="/" className="flex items-center space-x-3 group">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-500 text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-sm group-hover:scale-105 transition-transform">
-            S
+          <div className="w-9 h-9 rounded-xl p-[1.5px] bg-gradient-to-tr from-indigo-600 to-sky-500 shadow-sm group-hover:scale-105 transition-transform overflow-hidden">
+            <img
+              src="/photo.jpg"
+              alt={name}
+              className="w-full h-full rounded-[10px] object-cover object-top bg-white"
+            />
           </div>
           <div className="flex flex-col">
             <span className="font-bold text-slate-900 text-sm tracking-tight group-hover:text-indigo-600 transition-colors">

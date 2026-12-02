@@ -294,21 +294,38 @@ export default function Hero({
                 {/* Subtle top rainbow accent border */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-sky-400 to-violet-500" />
 
-                {/* 3D Floating Orbital Core Accent */}
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100" style={{ transform: "translateZ(20px)" }}>
-                  <div className="flex items-center space-x-2.5">
-                    <div className="relative w-6 h-6 flex items-center justify-center">
-                      <div className="absolute inset-0 rounded-full border border-indigo-400/50 animate-spin" style={{ animationDuration: "6s" }} />
-                      <div className="absolute inset-1 rounded-full border border-sky-400/60 animate-spin" style={{ animationDuration: "4s", animationDirection: "reverse" }} />
-                      <div className="w-2 h-2 rounded-full bg-indigo-600" />
+                {/* 3D Floating Orbital Core Accent & Professional Portrait */}
+                <div className="flex items-center justify-between pb-4 border-b border-slate-100" style={{ transform: "translateZ(20px)" }}>
+                  <div className="flex items-center space-x-3.5">
+                    <div className="relative shrink-0">
+                      <div className="w-14 h-14 rounded-2xl p-[2px] bg-gradient-to-tr from-indigo-600 via-sky-500 to-violet-500 shadow-md shadow-indigo-500/20">
+                        <img
+                          src="/photo.jpg"
+                          alt={name}
+                          className="w-full h-full rounded-[14px] object-cover object-top bg-slate-100"
+                        />
+                      </div>
+                      <span
+                        className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white shadow-xs"
+                        title="Available for hire"
+                      />
                     </div>
-                    <span className="text-xs font-semibold text-slate-900 uppercase tracking-wider">
-                      Engineering Profile
-                    </span>
+                    <div>
+                      <div className="text-sm font-bold text-slate-900 leading-tight">{name}</div>
+                      <div className="text-[11px] font-medium text-indigo-700 mt-0.5">
+                        AI • Full Stack • Data Engineer
+                      </div>
+                      <div className="text-[10px] font-mono text-slate-400 mt-0.5 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
+                        <span>Engineering Profile</span>
+                      </div>
+                    </div>
                   </div>
-                  <span className="text-[11px] font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">
-                    3D Interactive
-                  </span>
+                  <div className="relative w-6 h-6 flex items-center justify-center shrink-0" title="3D Interactive Card">
+                    <div className="absolute inset-0 rounded-full border border-indigo-400/50 animate-spin" style={{ animationDuration: "6s" }} />
+                    <div className="absolute inset-1 rounded-full border border-sky-400/60 animate-spin" style={{ animationDuration: "4s", animationDirection: "reverse" }} />
+                    <div className="w-2 h-2 rounded-full bg-indigo-600" />
+                  </div>
                 </div>
 
                 {/* Current Roles */}

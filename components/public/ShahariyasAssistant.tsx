@@ -565,10 +565,12 @@ Feel free to contact him directly via email or WhatsApp!`,
           {/* Assistant Header */}
           <div className="p-4 px-5 bg-gradient-to-b from-indigo-50/60 to-white/40 border-b border-indigo-50/80 flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-sky-500 p-0.5 shadow-sm">
-                <div className="w-full h-full rounded-2xl bg-white flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-indigo-600" />
-                </div>
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-sky-500 p-0.5 shadow-sm overflow-hidden">
+                <img
+                  src="/photo.jpg"
+                  alt={name}
+                  className="w-full h-full rounded-[14px] object-cover object-top bg-white"
+                />
               </div>
               <div>
                 <div className="flex items-center space-x-1.5">

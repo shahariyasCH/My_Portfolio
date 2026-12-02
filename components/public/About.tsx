@@ -64,7 +64,20 @@ export default function About({
 
         {/* Story Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+          <div className="lg:col-span-7 space-y-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+            <div className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/90 border border-slate-200/80 shadow-xs max-w-md">
+              <img
+                src="/photo.jpg"
+                alt={name}
+                className="w-14 h-14 rounded-xl object-cover object-top border border-indigo-100 shadow-2xs shrink-0"
+              />
+              <div>
+                <div className="text-sm font-bold text-slate-900">{name}</div>
+                <div className="text-xs text-indigo-700 font-medium">{title}</div>
+                <div className="text-[11px] text-slate-500 mt-0.5">{location} • Immediate Joiner</div>
+              </div>
+            </div>
+
             <p>
               I am <strong className="text-slate-900 font-semibold">{name}</strong>, an AI Automation & Full Stack Developer based in {location} (Immediate joiner, open to relocation). I specialize in designing autonomous AI agents, enterprise workflow automations, and resilient full stack web applications.
             </p>
