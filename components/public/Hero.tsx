@@ -18,7 +18,6 @@ import {
   Code2,
 } from "lucide-react";
 import Hero3DCanvas from "./Hero3DCanvas";
-import Card3D from "./Card3D";
 
 interface HeroProps {
   name?: string;
@@ -287,51 +286,37 @@ export default function Hero({
             </div>
           </div>
 
-          {/* Right Column: Interactive 3D Glassmorphic Snapshot Card */}
+          {/* Right Column: Prominent Razor-Sharp Portrait & Engineering Profile Card */}
           <div className="lg:col-span-5">
-            <Card3D intensity={4} className="rounded-3xl">
-              <div className="rounded-3xl bg-white/95 border border-slate-200/90 p-6 sm:p-7 space-y-5 relative overflow-hidden shadow-[0_24px_48px_-12px_rgba(79,70,229,0.16)]">
-                {/* Subtle top rainbow accent border */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-sky-400 to-violet-500" />
+            <div className="rounded-3xl bg-white border border-slate-200/90 p-5 sm:p-6 space-y-5 relative overflow-hidden shadow-[0_24px_48px_-12px_rgba(79,70,229,0.16)] hover:-translate-y-1 transition-transform duration-300">
+              {/* Subtle top rainbow accent border */}
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-sky-400 to-violet-500" />
 
-                {/* Professional Portrait & Profile Header */}
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                  <div className="flex items-center space-x-4">
-                    <div className="relative shrink-0">
-                      <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl p-[2px] bg-gradient-to-tr from-indigo-600 via-sky-500 to-violet-500 shadow-lg shadow-indigo-500/15">
-                        <img
-                          src="/photo.jpg"
-                          alt={name}
-                          width={677}
-                          height={633}
-                          className="w-full h-full rounded-[14px] object-cover object-top bg-[#d6dae0]"
-                        />
-                      </div>
-                      <span
-                        className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white shadow-xs"
-                        title="Available for hire"
-                      />
-                    </div>
-                    <div>
-                      <div className="text-base font-bold text-slate-900 leading-tight">{name}</div>
-                      <div className="text-xs font-semibold text-indigo-700 mt-1">
-                        AI • Full Stack • Data Engineer
-                      </div>
-                      <div className="text-[11px] font-mono text-slate-500 mt-1 flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                        <span>{location}</span>
-                      </div>
+              {/* Large Crisp Studio Portrait Banner (Zero 3D transform blur) */}
+              <div className="relative rounded-2xl overflow-hidden border border-slate-200/80 bg-[#cfd4dc] shadow-sm">
+                <img
+                  src="/photo.jpg"
+                  alt={name}
+                  width={677}
+                  height={633}
+                  className="w-full h-64 sm:h-72 object-cover object-[50%_14%] block"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/35 to-transparent px-4 py-3.5 flex items-end justify-between">
+                  <div>
+                    <div className="text-base font-bold text-white leading-tight">{name}</div>
+                    <div className="text-xs font-medium text-sky-200 mt-0.5">
+                      AI • Full Stack • Data Engineer
                     </div>
                   </div>
-                  <div className="relative w-6 h-6 hidden sm:flex items-center justify-center shrink-0 self-start mt-1" title="3D Interactive Card">
-                    <div className="absolute inset-0 rounded-full border border-indigo-400/50 animate-spin" style={{ animationDuration: "6s" }} />
-                    <div className="absolute inset-1 rounded-full border border-sky-400/60 animate-spin" style={{ animationDuration: "4s", animationDirection: "reverse" }} />
-                    <div className="w-2 h-2 rounded-full bg-indigo-600" />
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/95 text-white text-[10px] font-semibold shadow-sm">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                    <span>{location}</span>
+                  </span>
                 </div>
+              </div>
 
-                {/* Current Roles */}
-                <div className="space-y-3.5">
+              {/* Current Roles */}
+              <div className="space-y-3">
                   <div className="p-3 rounded-2xl bg-slate-50/90 border border-slate-100 flex items-start space-x-3 shadow-2xs hover:border-indigo-200 transition-colors">
                     <div className="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 text-indigo-600 shadow-2xs mt-0.5">
                       <Briefcase className="w-4 h-4" />
@@ -384,7 +369,6 @@ export default function Hero({
                   <span className="truncate">{email}</span>
                 </div>
               </div>
-            </Card3D>
           </div>
         </div>
       </div>

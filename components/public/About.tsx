@@ -65,18 +65,21 @@ export default function About({
         {/* Story Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-5 text-sm sm:text-base text-slate-600 leading-relaxed">
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs max-w-lg">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
               <img
                 src="/photo.jpg"
                 alt={name}
                 width={677}
                 height={633}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover object-top border border-indigo-100 shadow-xs shrink-0"
+                className="w-40 h-40 sm:w-44 sm:h-44 rounded-2xl object-cover object-[50%_14%] border border-indigo-100 shadow-sm shrink-0 bg-[#cfd4dc]"
               />
-              <div>
-                <div className="text-base font-bold text-slate-900">{name}</div>
-                <div className="text-xs text-indigo-700 font-semibold mt-0.5">{title}</div>
-                <div className="text-xs text-slate-500 mt-1">{location} • Immediate Joiner</div>
+              <div className="space-y-1.5">
+                <div className="text-lg font-bold text-slate-900">{name}</div>
+                <div className="text-xs sm:text-sm text-indigo-700 font-semibold">{title}</div>
+                <div className="text-xs text-slate-500">{location} • Immediate Joiner</div>
+                <div className="pt-1 text-xs text-slate-600">
+                  2+ years building production AI agents, 50+ n8n workflows, and scalable web &amp; data systems.
+                </div>
               </div>
             </div>
 
