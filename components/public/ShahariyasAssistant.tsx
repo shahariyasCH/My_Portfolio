@@ -62,12 +62,14 @@ export default function ShahariyasAssistant({
     {
       id: "intro-1",
       sender: "assistant",
-      text: `Hello! I'm Shahariyas Assistant, an interactive voice and chat AI built to answer anything about Shahariyas—his AI automation expertise, full stack development, 50+ n8n workflows, LLMs & RAG systems, featured projects, or how to hire him. How can I help you today?`,
+      text: `Hey there! I'm Shahariyas's AI assistant. Feel free to chat with me like you're talking to a teammate — ask about his 50+ n8n AI agents, full-stack apps like ResumeAt, his experience, or how to bring him onto your team!`,
       timestamp: "Just now",
     },
   ]);
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const messagesRef = useRef<Message[]>(messages);
+  messagesRef.current = messages;
   const recognitionRef = useRef<any>(null);
   const synthRef = useRef<SpeechSynthesis | null>(null);
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
@@ -583,26 +585,28 @@ Feel free to contact him directly via email or WhatsApp!`,
       };
     }
 
-    // 8. Automation / RPA specifics
+    // 8. Automation / AI specifics
     if (
       q.includes("automation") ||
       q.includes("bot") ||
-      q.includes("rpa") ||
+      q.includes("n8n") ||
+      q.includes("agent") ||
+      q.includes("rag") ||
       q.includes("scrape")
     ) {
       return {
-        text: `As Lead Automation Developer at Intellijhon, Shahariyas engineers resilient bot architectures using UiPath, Python, and n8n. His focus is on high-volume document extraction, dynamic queue management, automated retries, and eliminating repetitive business processes.`,
+        text: `As Lead AI Automation Developer at IntelliJohn Labs, Shahariyas delivered 50+ n8n workflows for 20+ clients across WhatsApp, Instagram, and Facebook — plus OpenAI/Gemini RAG chatbots that helped capture 200+ leads.`,
         action: {
           type: "scroll",
-          target: "#experience",
-          label: "See Automation Roles",
+          target: "#ai-agents",
+          label: "See How AI Agents Work",
         },
       };
     }
 
     // Default Fallback
     return {
-      text: `Shahariyas is a Python Full Stack Developer & Lead Automation Engineer specializing in Django REST Framework, React, UiPath, and PostgreSQL. Would you like to view his projects, review his work experience, or download his resume?`,
+      text: `Shahariyas C is an AI Engineer, Full Stack Developer, and Data Engineer specializing in n8n workflows, LLMs & RAG, Python, Django, Next.js, and PostgreSQL. What would you like to explore first?`,
       action: {
         type: "scroll",
         target: "#projects",
@@ -628,10 +632,18 @@ Feel free to contact him directly via email or WhatsApp!`,
     setIsLoading(true);
 
     try {
+      const historyPayload = messagesRef.current
+        .filter((m) => m.id !== "intro-1")
+        .slice(-10)
+        .map((m) => ({
+          sender: m.sender,
+          text: m.text,
+        }));
+
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: query }),
+        body: JSON.stringify({ message: query, history: historyPayload }),
       });
 
       if (!res.ok) throw new Error("Chat API non-ok status");
