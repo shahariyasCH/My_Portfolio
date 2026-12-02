@@ -235,29 +235,57 @@ export default function ShahariyasAssistant({
       });
 
       const contentType = res.headers.get("content-type") || "";
-      if (res.ok && contentType.startsWith("audio/")) {
-        const blob = await res.blob();
-        const objectUrl = URL.createObjectURL(blob);
-        audioUrlRef.current = objectUrl;
+      if (res.ok && contentType.includes("application/x-ndjson") && res.body) {
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
 
-        const audio = new Audio(objectUrl);
-        audioRef.current = audio;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
 
-        audio.onplay = () => setIsSpeaking(true);
-        audio.onended = () => {
-          setIsSpeaking(false);
-          URL.revokeObjectURL(objectUrl);
-          audioUrlRef.current = null;
-        };
-        audio.onerror = () => {
-          setIsSpeaking(false);
-          URL.revokeObjectURL(objectUrl);
-          audioUrlRef.current = null;
-          speakWithBoyVoice(spokenText);
-        };
+          const lines = buffer.split("\n");
+          buffer = lines.pop() || "";
 
-        await audio.play();
-        return;
+          for (const line of lines) {
+            if (!line.trim()) continue;
+            const evt = JSON.parse(line);
+            if (evt.type === "audio" && evt.audioBase64) {
+              const binary = atob(evt.audioBase64);
+              const bytes = new Uint8Array(binary.length);
+              for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+              }
+              const blob = new Blob([bytes], { type: evt.contentType || "audio/wav" });
+              const objectUrl = URL.createObjectURL(blob);
+              audioUrlRef.current = objectUrl;
+
+              const audio = new Audio(objectUrl);
+              audioRef.current = audio;
+
+              audio.onplay = () => setIsSpeaking(true);
+              audio.onended = () => {
+                setIsSpeaking(false);
+                URL.revokeObjectURL(objectUrl);
+                audioUrlRef.current = null;
+              };
+              audio.onerror = () => {
+                setIsSpeaking(false);
+                URL.revokeObjectURL(objectUrl);
+                audioUrlRef.current = null;
+                speakWithBoyVoice(spokenText);
+              };
+
+              await audio.play();
+              return;
+            }
+            if (evt.type === "fallback") {
+              speakWithBoyVoice(spokenText);
+              return;
+            }
+          }
+        }
       }
     } catch {
       // Fall back cleanly to browser Boy Voice
