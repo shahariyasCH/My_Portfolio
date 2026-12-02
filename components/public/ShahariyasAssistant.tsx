@@ -73,6 +73,16 @@ export default function ShahariyasAssistant({
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioUrlRef = useRef<string | null>(null);
+  const speechSessionRef = useRef<number>(0);
+  const ttsAbortRef = useRef<AbortController | null>(null);
+  const boyVoiceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const voiceEnabledRef = useRef<boolean>(voiceEnabled);
+  const hasFinalTranscriptRef = useRef<boolean>(false);
+  const queryHandlerRef = useRef<(query: string) => void>(() => {});
+
+  useEffect(() => {
+    voiceEnabledRef.current = voiceEnabled;
+  }, [voiceEnabled]);
 
   // Initialize Speech Synthesis and Speech Recognition
   useEffect(() => {
@@ -94,7 +104,7 @@ export default function ShahariyasAssistant({
       const handleOpenEvent = (e: any) => {
         setIsOpen(true);
         if (e.detail?.query) {
-          handleUserQuery(e.detail.query);
+          queryHandlerRef.current(e.detail.query);
         }
       };
       window.addEventListener("open-shahariyas-assistant", handleOpenEvent);
@@ -111,19 +121,25 @@ export default function ShahariyasAssistant({
         recognition.lang = "en-US";
 
         recognition.onstart = () => {
+          hasFinalTranscriptRef.current = false;
           setIsListening(true);
           setTranscriptPreview("Listening... speak now");
         };
 
         recognition.onresult = (event: any) => {
           let currentTranscript = "";
+          let isFinal = false;
           for (let i = event.resultIndex; i < event.results.length; i++) {
             currentTranscript += event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              isFinal = true;
+            }
           }
           setTranscriptPreview(currentTranscript);
-          if (event.results[0].isFinal) {
-            handleUserQuery(currentTranscript);
+          if (isFinal && !hasFinalTranscriptRef.current && currentTranscript.trim()) {
+            hasFinalTranscriptRef.current = true;
             recognition.stop();
+            queryHandlerRef.current(currentTranscript.trim());
           }
         };
 
@@ -143,6 +159,13 @@ export default function ShahariyasAssistant({
 
       return () => {
         window.removeEventListener("open-shahariyas-assistant", handleOpenEvent);
+        speechSessionRef.current += 1;
+        if (ttsAbortRef.current) {
+          ttsAbortRef.current.abort();
+        }
+        if (boyVoiceTimerRef.current) {
+          clearTimeout(boyVoiceTimerRef.current);
+        }
         if (synthRef.current) {
           synthRef.current.cancel();
         }
@@ -191,33 +214,61 @@ export default function ShahariyasAssistant({
     return { voice: pool[0], pitch: 0.78, rate: 1.04 };
   };
 
-  // Fallback Browser Boy Sound TTS
-  const speakWithBoyVoice = (spokenText: string) => {
-    if (!synthRef.current) return;
+  // Fallback Browser Boy Sound TTS (session-guarded to never clash)
+  const speakWithBoyVoice = (spokenText: string, sessionId: number) => {
+    if (
+      !synthRef.current ||
+      sessionId !== speechSessionRef.current ||
+      !voiceEnabledRef.current
+    ) {
+      return;
+    }
+
     synthRef.current.cancel();
+    if (boyVoiceTimerRef.current) {
+      clearTimeout(boyVoiceTimerRef.current);
+    }
 
-    const utterance = new SpeechSynthesisUtterance(spokenText);
+    // Brief 60ms delay prevents Chrome speechSynthesis.cancel() from dropping or overlapping utterances
+    boyVoiceTimerRef.current = setTimeout(() => {
+      if (
+        !synthRef.current ||
+        sessionId !== speechSessionRef.current ||
+        !voiceEnabledRef.current
+      ) {
+        return;
+      }
 
-    const availableVoices =
-      voicesRef.current.length > 0 ? voicesRef.current : synthRef.current.getVoices();
-    const { voice, pitch, rate } = selectBoyVoice(availableVoices);
+      const utterance = new SpeechSynthesisUtterance(spokenText);
 
-    if (voice) utterance.voice = voice;
-    utterance.pitch = pitch;
-    utterance.rate = rate;
+      const availableVoices =
+        voicesRef.current.length > 0 ? voicesRef.current : synthRef.current.getVoices();
+      const { voice, pitch, rate } = selectBoyVoice(availableVoices);
 
-    utterance.onstart = () => setIsSpeaking(true);
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
+      if (voice) utterance.voice = voice;
+      utterance.pitch = pitch;
+      utterance.rate = rate;
 
-    synthRef.current.speak(utterance);
+      utterance.onstart = () => {
+        if (sessionId === speechSessionRef.current) setIsSpeaking(true);
+      };
+      utterance.onend = () => {
+        if (sessionId === speechSessionRef.current) setIsSpeaking(false);
+      };
+      utterance.onerror = () => {
+        if (sessionId === speechSessionRef.current) setIsSpeaking(false);
+      };
+
+      synthRef.current.speak(utterance);
+    }, 60);
   };
 
-  // Text-To-Speech Function: Tries Cloned Real Voice (/api/tts) first, falls back instantly to Boy Voice
+  // Text-To-Speech Function: Strictly single active session, aborts previous audio/TTS before starting
   const speakText = async (text: string) => {
-    if (!voiceEnabled) return;
+    if (!voiceEnabledRef.current) return;
 
     stopSpeaking();
+    const sessionId = speechSessionRef.current;
 
     // Clean markdown/bullet points for spoken audio
     const spokenText = text
@@ -227,12 +278,27 @@ export default function ShahariyasAssistant({
 
     if (!spokenText) return;
 
+    const abortController = new AbortController();
+    ttsAbortRef.current = abortController;
+    let fallbackTriggered = false;
+
+    const triggerFallbackOnce = () => {
+      if (fallbackTriggered) return;
+      fallbackTriggered = true;
+      if (sessionId === speechSessionRef.current && voiceEnabledRef.current) {
+        speakWithBoyVoice(spokenText, sessionId);
+      }
+    };
+
     try {
       const res = await fetch("/api/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: spokenText }),
+        signal: abortController.signal,
       });
+
+      if (sessionId !== speechSessionRef.current || !voiceEnabledRef.current) return;
 
       const contentType = res.headers.get("content-type") || "";
       if (res.ok && contentType.includes("application/x-ndjson") && res.body) {
@@ -241,6 +307,10 @@ export default function ShahariyasAssistant({
         let buffer = "";
 
         while (true) {
+          if (sessionId !== speechSessionRef.current || !voiceEnabledRef.current) {
+            reader.cancel().catch(() => {});
+            return;
+          }
           const { done, value } = await reader.read();
           if (done) break;
           buffer += decoder.decode(value, { stream: true });
@@ -251,6 +321,8 @@ export default function ShahariyasAssistant({
           for (const line of lines) {
             if (!line.trim()) continue;
             const evt = JSON.parse(line);
+            if (sessionId !== speechSessionRef.current || !voiceEnabledRef.current) return;
+
             if (evt.type === "audio" && evt.audioBase64) {
               const binary = atob(evt.audioBase64);
               const bytes = new Uint8Array(binary.length);
@@ -264,37 +336,57 @@ export default function ShahariyasAssistant({
               const audio = new Audio(objectUrl);
               audioRef.current = audio;
 
-              audio.onplay = () => setIsSpeaking(true);
+              audio.onplay = () => {
+                if (sessionId === speechSessionRef.current) setIsSpeaking(true);
+              };
               audio.onended = () => {
-                setIsSpeaking(false);
-                URL.revokeObjectURL(objectUrl);
-                audioUrlRef.current = null;
+                if (sessionId === speechSessionRef.current) setIsSpeaking(false);
+                if (audioUrlRef.current === objectUrl) {
+                  URL.revokeObjectURL(objectUrl);
+                  audioUrlRef.current = null;
+                }
               };
               audio.onerror = () => {
-                setIsSpeaking(false);
-                URL.revokeObjectURL(objectUrl);
-                audioUrlRef.current = null;
-                speakWithBoyVoice(spokenText);
+                if (audioUrlRef.current === objectUrl) {
+                  URL.revokeObjectURL(objectUrl);
+                  audioUrlRef.current = null;
+                }
+                if (sessionId === speechSessionRef.current) {
+                  setIsSpeaking(false);
+                  triggerFallbackOnce();
+                }
               };
 
               await audio.play();
               return;
             }
             if (evt.type === "fallback") {
-              speakWithBoyVoice(spokenText);
+              triggerFallbackOnce();
               return;
             }
           }
         }
       }
-    } catch {
-      // Fall back cleanly to browser Boy Voice
+    } catch (err: any) {
+      if (err?.name === "AbortError") return;
     }
 
-    speakWithBoyVoice(spokenText);
+    if (sessionId === speechSessionRef.current && voiceEnabledRef.current) {
+      triggerFallbackOnce();
+    }
   };
 
   const stopSpeaking = () => {
+    speechSessionRef.current += 1;
+
+    if (ttsAbortRef.current) {
+      ttsAbortRef.current.abort();
+      ttsAbortRef.current = null;
+    }
+    if (boyVoiceTimerRef.current) {
+      clearTimeout(boyVoiceTimerRef.current);
+      boyVoiceTimerRef.current = null;
+    }
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -573,6 +665,8 @@ Feel free to contact him directly via email or WhatsApp!`,
       setIsLoading(false);
     }
   };
+
+  queryHandlerRef.current = handleUserQuery;
 
   const handleActionClick = (action: Message["action"]) => {
     if (!action) return;
