@@ -9,7 +9,7 @@
   SECRETS_SCAN_ENABLED = "false"
 
 [functions]
-  included_files = ["prisma/dev.db"]
+  included_files = ["prisma/dev.db", "public/audio/voice-sample.mp3"]
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"

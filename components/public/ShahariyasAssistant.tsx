@@ -71,6 +71,8 @@ export default function ShahariyasAssistant({
   const recognitionRef = useRef<any>(null);
   const synthRef = useRef<SpeechSynthesis | null>(null);
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioUrlRef = useRef<string | null>(null);
 
   // Initialize Speech Synthesis and Speech Recognition
   useEffect(() => {
@@ -144,6 +146,12 @@ export default function ShahariyasAssistant({
         if (synthRef.current) {
           synthRef.current.cancel();
         }
+        if (audioRef.current) {
+          audioRef.current.pause();
+        }
+        if (audioUrlRef.current) {
+          URL.revokeObjectURL(audioUrlRef.current);
+        }
       };
     }
   }, []);
@@ -183,17 +191,10 @@ export default function ShahariyasAssistant({
     return { voice: pool[0], pitch: 0.78, rate: 1.04 };
   };
 
-  // Text-To-Speech Function (Boy Sound)
-  const speakText = (text: string) => {
-    if (!voiceEnabled || !synthRef.current) return;
-
-    synthRef.current.cancel(); // Cancel any existing speech
-
-    // Clean markdown/bullet points for spoken audio
-    const spokenText = text
-      .replace(/[#*•_`]/g, "")
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-      .slice(0, 320); // Keep spoken answer concise
+  // Fallback Browser Boy Sound TTS
+  const speakWithBoyVoice = (spokenText: string) => {
+    if (!synthRef.current) return;
+    synthRef.current.cancel();
 
     const utterance = new SpeechSynthesisUtterance(spokenText);
 
@@ -212,11 +213,73 @@ export default function ShahariyasAssistant({
     synthRef.current.speak(utterance);
   };
 
+  // Text-To-Speech Function: Tries Cloned Real Voice (/api/tts) first, falls back instantly to Boy Voice
+  const speakText = async (text: string) => {
+    if (!voiceEnabled) return;
+
+    stopSpeaking();
+
+    // Clean markdown/bullet points for spoken audio
+    const spokenText = text
+      .replace(/[#*•_`]/g, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .slice(0, 280);
+
+    if (!spokenText) return;
+
+    try {
+      const res = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: spokenText }),
+      });
+
+      const contentType = res.headers.get("content-type") || "";
+      if (res.ok && contentType.startsWith("audio/")) {
+        const blob = await res.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        audioUrlRef.current = objectUrl;
+
+        const audio = new Audio(objectUrl);
+        audioRef.current = audio;
+
+        audio.onplay = () => setIsSpeaking(true);
+        audio.onended = () => {
+          setIsSpeaking(false);
+          URL.revokeObjectURL(objectUrl);
+          audioUrlRef.current = null;
+        };
+        audio.onerror = () => {
+          setIsSpeaking(false);
+          URL.revokeObjectURL(objectUrl);
+          audioUrlRef.current = null;
+          speakWithBoyVoice(spokenText);
+        };
+
+        await audio.play();
+        return;
+      }
+    } catch {
+      // Fall back cleanly to browser Boy Voice
+    }
+
+    speakWithBoyVoice(spokenText);
+  };
+
   const stopSpeaking = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current = null;
+    }
+    if (audioUrlRef.current) {
+      URL.revokeObjectURL(audioUrlRef.current);
+      audioUrlRef.current = null;
+    }
     if (synthRef.current) {
       synthRef.current.cancel();
-      setIsSpeaking(false);
     }
+    setIsSpeaking(false);
   };
 
   const toggleMic = () => {
