@@ -65,16 +65,18 @@ export default function About({
         {/* Story Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-5 text-sm sm:text-base text-slate-600 leading-relaxed">
-            <div className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/90 border border-slate-200/80 shadow-xs max-w-md">
+            <div className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs max-w-lg">
               <img
                 src="/photo.jpg"
                 alt={name}
-                className="w-14 h-14 rounded-xl object-cover object-top border border-indigo-100 shadow-2xs shrink-0"
+                width={677}
+                height={633}
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover object-top border border-indigo-100 shadow-xs shrink-0"
               />
               <div>
-                <div className="text-sm font-bold text-slate-900">{name}</div>
-                <div className="text-xs text-indigo-700 font-medium">{title}</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">{location} • Immediate Joiner</div>
+                <div className="text-base font-bold text-slate-900">{name}</div>
+                <div className="text-xs text-indigo-700 font-semibold mt-0.5">{title}</div>
+                <div className="text-xs text-slate-500 mt-1">{location} • Immediate Joiner</div>
               </div>
             </div>
 
@@ -104,9 +106,9 @@ export default function About({
             {highlights.map((item) => {
               const Icon = item.icon;
               return (
-                <Card3D key={item.title} intensity={8} className="rounded-2xl">
+                <Card3D key={item.title} intensity={4} className="rounded-2xl">
                   <div className="ai-glass-card rounded-2xl p-5 space-y-2 border border-slate-200/80">
-                    <div className="flex items-center space-x-2.5" style={{ transform: "translateZ(14px)" }}>
+                    <div className="flex items-center space-x-2.5">
                       <div className={`p-2 rounded-xl border ${item.color}`}>
                         <Icon className="w-4 h-4 shrink-0" />
                       </div>
