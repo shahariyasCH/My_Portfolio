@@ -12,6 +12,7 @@ import { parseJsonArray } from "@/lib/utils";
 import Navbar from "@/components/public/Navbar";
 import Hero from "@/components/public/Hero";
 import About from "@/components/public/About";
+import HowAIAgentsWork from "@/components/public/HowAIAgentsWork";
 import Experience from "@/components/public/Experience";
 import SkillsBento from "@/components/public/SkillsBento";
 import Projects from "@/components/public/Projects";
@@ -172,6 +173,9 @@ export default async function HomePage() {
         statement={profile.statement}
         location={profile.location}
       />
+
+      {/* 3.5 Interactive 3D Animation: How AI Agents Work */}
+      <HowAIAgentsWork />
 
       {/* 4. Career Work Experience Timeline */}
       <Experience experiences={experiences} />

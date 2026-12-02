@@ -75,7 +75,7 @@ export interface EducationData {
 export const defaultProfile: ProfileData = {
   id: "default",
   name: "Shahariyas C",
-  title: "AI Automation Developer | Full Stack Developer | n8n | LLMs & RAG",
+  title: "AI Engineer | Full Stack Developer | Data Engineer",
   headline: "Full Stack Developer and AI Automation Developer with 2+ years of experience building secure web applications and AI-powered automation.",
   statement:
     "Full Stack Developer and AI Automation Developer with 2+ years of experience building secure web applications and AI-powered automation. Full stack expertise in Django, Node.js, React.js, Next.js, REST APIs, JWT authentication, PostgreSQL, Docker and CI/CD. Delivered 50+ n8n workflows for 20+ clients, plus AI agents and chatbots built on OpenAI, Gemini and the WhatsApp Business API for customer engagement. Experienced in agentic AI, RAG and workflow automation, with a focus on turning business requirements into reliable, production-ready systems.",
@@ -86,9 +86,9 @@ export const defaultProfile: ProfileData = {
   resumeUrl: "/resume.pdf",
   githubUrl: "https://github.com/shahariyasCH",
   linkedinUrl: "https://linkedin.com/in/shahariyas-c-35ba31309",
-  seoTitle: "Shahariyas C | AI Automation Developer & Full Stack Developer",
+  seoTitle: "Shahariyas C | AI Engineer | Full Stack Developer | Data Engineer",
   seoDescription:
-    "Production-grade portfolio of Shahariyas C: AI Automation Developer, Full Stack Developer, n8n, LLMs & RAG specialist.",
+    "Production-grade portfolio of Shahariyas C: AI Engineer, Full Stack Developer, and Data Engineer specializing in n8n, LLMs, RAG, Django, Next.js, and PostgreSQL.",
 };
 
 export const defaultExperiences: ExperienceData[] = [

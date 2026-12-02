@@ -1,36 +1,16 @@
 import { PrismaClient } from "@prisma/client";
-import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
 async function main() {
   console.log("🌱 Starting database seeding for Shahariyas's Portfolio...");
 
-  // 1. Admin Account
-  const adminEmail = process.env.ADMIN_EMAIL || "shahariyaschatheri10@gmail.com";
-  const rawPassword = process.env.ADMIN_PASSWORD || "Shahariyas@Admin2026!";
-  const hashedPassword = await bcrypt.hash(rawPassword, 10);
-
-  await prisma.admin.upsert({
-    where: { email: adminEmail.toLowerCase().trim() },
-    update: {
-      hashedPassword,
-      name: "Shahariyas C",
-    },
-    create: {
-      email: adminEmail.toLowerCase().trim(),
-      hashedPassword,
-      name: "Shahariyas C",
-    },
-  });
-  console.log(`✅ Admin account seeded: ${adminEmail}`);
-
-  // 2. Profile Singleton
+  // 1. Profile Singleton
   await prisma.profile.upsert({
     where: { id: "default" },
     update: {
       name: "Shahariyas C",
-      title: "AI Automation Developer | Full Stack Developer | n8n | LLMs & RAG",
+      title: "AI Engineer | Full Stack Developer | Data Engineer",
       headline:
         "Full Stack Developer and AI Automation Developer with 2+ years of experience building secure web applications and AI-powered automation.",
       statement:
@@ -42,14 +22,14 @@ async function main() {
       resumeUrl: "/resume.pdf",
       githubUrl: "https://github.com/shahariyasCH",
       linkedinUrl: "https://linkedin.com/in/shahariyas-c-35ba31309",
-      seoTitle: "Shahariyas C | AI Automation Developer & Full Stack Developer",
+      seoTitle: "Shahariyas C | AI Engineer | Full Stack Developer | Data Engineer",
       seoDescription:
-        "Production-grade portfolio of Shahariyas C: AI Automation Developer, Full Stack Developer, n8n, LLMs & RAG specialist.",
+        "Production-grade portfolio of Shahariyas C: AI Engineer, Full Stack Developer, and Data Engineer.",
     },
     create: {
       id: "default",
       name: "Shahariyas C",
-      title: "AI Automation Developer | Full Stack Developer | n8n | LLMs & RAG",
+      title: "AI Engineer | Full Stack Developer | Data Engineer",
       headline:
         "Full Stack Developer and AI Automation Developer with 2+ years of experience building secure web applications and AI-powered automation.",
       statement:
@@ -61,9 +41,9 @@ async function main() {
       resumeUrl: "/resume.pdf",
       githubUrl: "https://github.com/shahariyasCH",
       linkedinUrl: "https://linkedin.com/in/shahariyas-c-35ba31309",
-      seoTitle: "Shahariyas C | AI Automation Developer & Full Stack Developer",
+      seoTitle: "Shahariyas C | AI Engineer | Full Stack Developer | Data Engineer",
       seoDescription:
-        "Production-grade portfolio of Shahariyas C: AI Automation Developer, Full Stack Developer, n8n, LLMs & RAG specialist.",
+        "Production-grade portfolio of Shahariyas C: AI Engineer, Full Stack Developer, and Data Engineer.",
     },
   });
   console.log("✅ Profile seeded");

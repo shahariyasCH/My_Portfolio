@@ -14,6 +14,7 @@ import {
   Info,
 } from "lucide-react";
 import { SkillCategoryData } from "@/lib/initial-data";
+import Card3D from "./Card3D";
 
 interface SkillsProps {
   categories?: SkillCategoryData[];
@@ -74,10 +75,8 @@ export default function SkillsBento({ categories = [] }: SkillsProps) {
             const Icon = getCategoryIcon(category.name);
 
             return (
-              <div
-                key={category.id}
-                className="ai-glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4"
-              >
+              <Card3D key={category.id} intensity={7} className="rounded-3xl h-full">
+                <div className="ai-glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4 h-full">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div className="flex items-center space-x-2.5">
@@ -117,6 +116,7 @@ export default function SkillsBento({ categories = [] }: SkillsProps) {
                   </div>
                 </div>
               </div>
+              </Card3D>
             );
           })}
         </div>

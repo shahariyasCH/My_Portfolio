@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Shahariyas C | AI Automation Developer | Full Stack Developer | n8n | LLMs & RAG",
+  title: "Shahariyas C | AI Engineer | Full Stack Developer | Data Engineer",
   description:
-    "Official portfolio of Shahariyas C: AI Automation Developer & Full Stack Developer with 2+ years of experience building secure web applications and AI-powered automation (n8n, LLMs, RAG, Django, Node.js, React.js, Next.js).",
+    "Official portfolio of Shahariyas C: AI Engineer, Full Stack Developer & Data Engineer with 2+ years of experience building secure web applications, data pipelines, and AI-powered automation (n8n, LLMs, RAG, Django, Node.js, React.js, Next.js).",
   keywords: [
     "Shahariyas C",
-    "AI Automation Developer",
+    "AI Engineer",
     "Full Stack Developer",
+    "Data Engineer",
     "n8n Developer",
     "LLMs and RAG",
     "AI Agents",
@@ -23,16 +24,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://shahariyas.netlify.app",
-    title: "Shahariyas C | AI Automation Developer | Full Stack Developer | n8n | LLMs & RAG",
+    title: "Shahariyas C | AI Engineer | Full Stack Developer | Data Engineer",
     description:
-      "Full Stack Developer and AI Automation Developer with 2+ years of experience building secure web applications and AI-powered automation.",
+      "AI Engineer, Full Stack Developer, and Data Engineer building secure web applications, data pipelines, and AI-powered automation.",
     siteName: "Shahariyas Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shahariyas C | AI Automation Developer | Full Stack Developer | n8n | LLMs & RAG",
+    title: "Shahariyas C | AI Engineer | Full Stack Developer | Data Engineer",
     description:
-      "Full Stack Developer and AI Automation Developer with 2+ years of experience building secure web applications and AI-powered automation.",
+      "AI Engineer, Full Stack Developer, and Data Engineer building secure web applications, data pipelines, and AI-powered automation.",
   },
   icons: {
     icon: "/favicon.ico",

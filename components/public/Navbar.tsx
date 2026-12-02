@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Download, Menu, X, ArrowUpRight, Shield, Bot, Sparkles } from "lucide-react";
+import { Download, Menu, X, Bot, Sparkles } from "lucide-react";
 
 interface NavbarProps {
   name?: string;
@@ -37,6 +37,7 @@ export default function Navbar({
 
   const navLinks = [
     { label: "About", href: "#about" },
+    { label: "AI Agents", href: "#ai-agents" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
     { label: "Skills", href: "#skills" },
@@ -63,7 +64,7 @@ export default function Navbar({
               {name}
             </span>
             <span className="text-[10px] text-slate-500 font-mono">
-              AI Automation • Full Stack
+              AI • Full Stack • Data
             </span>
           </div>
         </Link>
@@ -103,14 +104,6 @@ export default function Navbar({
             <span>Resume</span>
             <Download className="w-3 h-3 text-slate-300" />
           </a>
-
-          <Link
-            href="/admin"
-            title="Admin CMS"
-            className="p-1.5 text-slate-400 hover:text-slate-700 transition-colors rounded-md"
-          >
-            <Shield className="w-3.5 h-3.5" />
-          </Link>
         </div>
 
         {/* Mobile menu button */}
@@ -151,14 +144,17 @@ export default function Navbar({
             <span className="text-xs text-slate-500 font-medium">
               {availabilityStatus}
             </span>
-            <Link
-              href="/admin"
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
               onClick={() => setMobileMenuOpen(false)}
-              className="text-xs text-slate-500 hover:text-slate-900 font-medium flex items-center gap-1"
+              className="text-xs text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1"
             >
-              <Shield className="w-3 h-3" />
-              <span>Admin</span>
-            </Link>
+              <Download className="w-3 h-3" />
+              <span>Resume</span>
+            </a>
           </div>
         </div>
       )}

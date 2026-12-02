@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUp, Github, Linkedin, Mail, Shield, Bot } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Mail, Bot } from "lucide-react";
 
 interface FooterProps {
   name?: string;
@@ -14,7 +14,7 @@ interface FooterProps {
 
 export default function Footer({
   name = "Shahariyas C",
-  title = "AI Automation Developer | Full Stack Developer | n8n | LLMs & RAG",
+  title = "AI Engineer | Full Stack Developer | Data Engineer",
   githubUrl = "https://github.com/shahariyasCH",
   linkedinUrl = "https://linkedin.com/in/shahariyas-c-35ba31309",
   resumeUrl = "/resume.pdf",
@@ -103,10 +103,9 @@ export default function Footer({
               Resume PDF
             </a>
             <span>•</span>
-            <Link href="/admin" className="hover:text-indigo-600 transition-colors flex items-center gap-1">
-              <Shield className="w-3 h-3" />
-              <span>Admin CMS</span>
-            </Link>
+            <a href="#contact" className="hover:text-indigo-600 transition-colors">
+              Contact
+            </a>
           </div>
         </div>
       </div>

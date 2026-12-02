@@ -243,7 +243,7 @@ ${knowledgeBase}
     console.error("Chat API error:", error);
     return NextResponse.json(
       {
-        text: "I experienced a brief connection hiccup. Shahariyas C is an AI Automation Developer & Full Stack Developer (n8n, LLMs & RAG, Python, Django, React, Next.js). Feel free to explore his projects, experience, or contact him directly!",
+        text: "I experienced a brief connection hiccup. Shahariyas C is an AI Engineer, Full Stack Developer, and Data Engineer (n8n, LLMs & RAG, Python, Django, React, Next.js, PostgreSQL). Feel free to explore his projects, experience, or contact him directly!",
         action: {
           type: "scroll",
           target: "#projects",

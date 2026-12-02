@@ -3,6 +3,7 @@
 import React from "react";
 import { ExternalLink, Github, BookOpen, Sparkles, Bot, Layers, ArrowUpRight } from "lucide-react";
 import { ProjectData } from "@/lib/initial-data";
+import Card3D from "./Card3D";
 
 interface ProjectsProps {
   projects?: ProjectData[];
@@ -40,10 +41,8 @@ export default function Projects({ projects = [] }: ProjectsProps) {
             const hasLinks = Boolean(project.liveUrl || project.githubUrl || project.caseStudyUrl);
 
             return (
-              <div
-                key={project.id}
-                className="ai-glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6 relative overflow-hidden"
-              >
+              <Card3D key={project.id} intensity={7} className="rounded-3xl h-full">
+                <div className="ai-glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6 relative overflow-hidden h-full">
                 <div className="space-y-4">
                   {/* Category Pill & Index */}
                   <div className="flex items-center justify-between">
@@ -147,6 +146,7 @@ export default function Projects({ projects = [] }: ProjectsProps) {
                   )}
                 </div>
               </div>
+              </Card3D>
             );
           })}
         </div>

@@ -70,11 +70,23 @@ export default function ShahariyasAssistant({
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const recognitionRef = useRef<any>(null);
   const synthRef = useRef<SpeechSynthesis | null>(null);
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
 
   // Initialize Speech Synthesis and Speech Recognition
   useEffect(() => {
     if (typeof window !== "undefined") {
       synthRef.current = window.speechSynthesis;
+
+      const loadVoices = () => {
+        if (synthRef.current) {
+          voicesRef.current = synthRef.current.getVoices();
+        }
+      };
+
+      loadVoices();
+      if (synthRef.current && "onvoiceschanged" in synthRef.current) {
+        synthRef.current.onvoiceschanged = loadVoices;
+      }
 
       // Listen for custom trigger from any button on page
       const handleOpenEvent = (e: any) => {
@@ -141,7 +153,37 @@ export default function ShahariyasAssistant({
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isSpeaking, isListening]);
 
-  // Text-To-Speech Function
+  // Select a boy / youthful male voice for Speech Synthesis
+  const selectBoyVoice = (voices: SpeechSynthesisVoice[]): { voice?: SpeechSynthesisVoice; pitch: number; rate: number } => {
+    const englishVoices = voices.filter((v) => v.lang.toLowerCase().startsWith("en"));
+    const pool = englishVoices.length > 0 ? englishVoices : voices;
+
+    const femaleRegex = /zira|hazel|susan|samantha|victoria|karen|moira|tessa|fiona|serena|veena|jenny|aria|ana|emma|michelle|libby|sonia|natasha|clara|female|woman|girl|kate|allison|ava|nicky|shelley|sandy/i;
+    const youngMaleRegex = /junior|ryan|guy|liam|noah|oliver|ethan|andrew|brian|christopher|eric|steffan|aaron|arthur|alex/i;
+    const maleRegex = /google uk english male|david|mark|daniel|george|thomas|james|rishi|richard|fred|male|man|boy/i;
+
+    const nonFemaleVoices = pool.filter((v) => !femaleRegex.test(v.name));
+
+    const youngBoyVoice = nonFemaleVoices.find((v) => youngMaleRegex.test(v.name));
+    if (youngBoyVoice) {
+      return { voice: youngBoyVoice, pitch: 1.18, rate: 1.06 };
+    }
+
+    const maleVoice = nonFemaleVoices.find((v) => maleRegex.test(v.name));
+    if (maleVoice) {
+      return { voice: maleVoice, pitch: 1.25, rate: 1.06 };
+    }
+
+    const neutralVoice = nonFemaleVoices.find((v) => !/google us english/i.test(v.name)) || nonFemaleVoices[0];
+    if (neutralVoice) {
+      return { voice: neutralVoice, pitch: 1.2, rate: 1.05 };
+    }
+
+    // Fallback if browser only exposes a female voice: shift pitch down into boy register
+    return { voice: pool[0], pitch: 0.78, rate: 1.04 };
+  };
+
+  // Text-To-Speech Function (Boy Sound)
   const speakText = (text: string) => {
     if (!voiceEnabled || !synthRef.current) return;
 
@@ -151,25 +193,17 @@ export default function ShahariyasAssistant({
     const spokenText = text
       .replace(/[#*•_`]/g, "")
       .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-      .slice(0, 300); // Keep spoken answer concise
+      .slice(0, 320); // Keep spoken answer concise
 
     const utterance = new SpeechSynthesisUtterance(spokenText);
-    utterance.rate = 1.05;
-    utterance.pitch = 1.0;
 
-    // Pick a natural english voice if available
-    const voices = synthRef.current.getVoices();
-    const naturalVoice =
-      voices.find(
-        (v) =>
-          v.lang.startsWith("en") &&
-          (v.name.includes("Natural") ||
-            v.name.includes("Google") ||
-            v.name.includes("Samantha") ||
-            v.name.includes("Daniel"))
-      ) || voices.find((v) => v.lang.startsWith("en"));
+    const availableVoices =
+      voicesRef.current.length > 0 ? voicesRef.current : synthRef.current.getVoices();
+    const { voice, pitch, rate } = selectBoyVoice(availableVoices);
 
-    if (naturalVoice) utterance.voice = naturalVoice;
+    if (voice) utterance.voice = voice;
+    utterance.pitch = pitch;
+    utterance.rate = rate;
 
     utterance.onstart = () => setIsSpeaking(true);
     utterance.onend = () => setIsSpeaking(false);
@@ -213,7 +247,7 @@ export default function ShahariyasAssistant({
       q.includes("background")
     ) {
       return {
-        text: `Shahariyas is a Python Full Stack Developer and Lead Automation Engineer based in ${location}. He specializes in architecting scalable Django REST APIs, building modern React frontends, and engineering autonomous enterprise bots with UiPath and n8n.`,
+        text: `Shahariyas C is an AI Engineer, Full Stack Developer, and Data Engineer based in ${location}. He specializes in autonomous AI agents, n8n workflow automation, LLMs & RAG pipelines, Django/Node.js APIs, and PostgreSQL data systems.`,
         action: {
           type: "scroll",
           target: "#about",
@@ -542,7 +576,7 @@ Feel free to contact him directly via email or WhatsApp!`,
                     Shahariyas Assistant
                   </h3>
                   <span className="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-1.5 py-0.2 rounded-md border border-indigo-100">
-                    AI Voice
+                    Boy Voice
                   </span>
                 </div>
                 <div className="text-[11px] text-slate-500 flex items-center space-x-1.5">

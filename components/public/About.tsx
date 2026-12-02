@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ShieldCheck, Zap, Database, Sparkles, Bot, Layers } from "lucide-react";
+import Card3D from "./Card3D";
 
 interface AboutProps {
   name?: string;
@@ -90,22 +91,21 @@ export default function About({
             {highlights.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="ai-glass-card rounded-2xl p-5 space-y-2 border border-slate-200/80"
-                >
-                  <div className="flex items-center space-x-2.5">
-                    <div className={`p-2 rounded-xl border ${item.color}`}>
-                      <Icon className="w-4 h-4 shrink-0" />
+                <Card3D key={item.title} intensity={8} className="rounded-2xl">
+                  <div className="ai-glass-card rounded-2xl p-5 space-y-2 border border-slate-200/80">
+                    <div className="flex items-center space-x-2.5" style={{ transform: "translateZ(14px)" }}>
+                      <div className={`p-2 rounded-xl border ${item.color}`}>
+                        <Icon className="w-4 h-4 shrink-0" />
+                      </div>
+                      <span className="font-bold text-slate-900 text-sm">
+                        {item.title}
+                      </span>
                     </div>
-                    <span className="font-bold text-slate-900 text-sm">
-                      {item.title}
-                    </span>
+                    <p className="text-xs text-slate-500 leading-relaxed pl-1">
+                      {item.desc}
+                    </p>
                   </div>
-                  <p className="text-xs text-slate-500 leading-relaxed pl-1">
-                    {item.desc}
-                  </p>
-                </div>
+                </Card3D>
               );
             })}
           </div>

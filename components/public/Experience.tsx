@@ -3,6 +3,7 @@
 import React from "react";
 import { Briefcase, Calendar, MapPin, Sparkles, Bot, ChevronRight } from "lucide-react";
 import { ExperienceData } from "@/lib/initial-data";
+import Card3D from "./Card3D";
 
 interface ExperienceProps {
   experiences?: ExperienceData[];
@@ -39,10 +40,8 @@ export default function Experience({ experiences = [] }: ExperienceProps) {
         {/* Experience List */}
         <div className="space-y-6">
           {experiences.map((exp) => (
-            <div
-              key={exp.id}
-              className="ai-glass-card rounded-3xl p-6 sm:p-8 space-y-5 relative overflow-hidden"
-            >
+            <Card3D key={exp.id} intensity={5} className="rounded-3xl">
+              <div className="ai-glass-card rounded-3xl p-6 sm:p-8 space-y-5 relative overflow-hidden">
               {/* Top Accent Line for Active Roles */}
               {exp.isCurrent && (
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-500" />
@@ -118,6 +117,7 @@ export default function Experience({ experiences = [] }: ExperienceProps) {
                 </button>
               </div>
             </div>
+            </Card3D>
           ))}
         </div>
       </div>

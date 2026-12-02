@@ -6,9 +6,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin/", "/api/admin/"],
       },
     ],
-    sitemap: "https://shahariyas.dev/sitemap.xml",
+    sitemap: "https://shahariyas.netlify.app/sitemap.xml",
   };
 }
