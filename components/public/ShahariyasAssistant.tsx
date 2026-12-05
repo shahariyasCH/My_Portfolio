@@ -698,6 +698,7 @@ Feel free to contact him directly via email or WhatsApp!`,
   };
 
   const quickPrompts = [
+    "⚡ n8n Workflows",
     "💼 Work Experience",
     "🛠️ Tech Stack & Skills",
     "🚀 Featured Projects",

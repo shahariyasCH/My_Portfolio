@@ -38,10 +38,10 @@ export default function Navbar({
   const navLinks = [
     { label: "About", href: "#about" },
     { label: "AI Agents", href: "#ai-agents" },
+    { label: "n8n Work", href: "#n8n-workflows" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
     { label: "Skills", href: "#skills" },
-    { label: "Education", href: "#education" },
     { label: "Contact", href: "#contact" },
   ];
 

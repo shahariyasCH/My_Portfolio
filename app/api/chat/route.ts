@@ -131,6 +131,16 @@ ${education
       `* ${edu.degree} — ${edu.institution} (${edu.startDate} – ${edu.endDate}${edu.gpa ? `, CGPA: ${edu.gpa}` : ""})`
   )
   .join("\n")}
+
+PRODUCTION n8n AUTOMATION WORKFLOWS BUILT BY SHAHARIYAS:
+1. Competitor Meta Ads Audit & Slide Deck Generator (ads-analysis, 19 nodes):
+   - WhatsApp webhook ("analyze" + website URL + Facebook Ads Library URL) -> instant async ack -> Firecrawl v2 brand scrape -> Apify Facebook Ads Library Scraper (up to 20 ads) -> primary video/image extraction across Video/Carousel/DCO/DPA formats -> binary download & base64 fingerprint deduplication -> Multimodal Gemini creative audit JSON -> programmatic Google Slides batchUpdate presentation builder (insights, priority table, side-by-side ad callouts, 5-col creative gallery) -> Google Drive sharing -> delivers direct .pptx link on WhatsApp.
+2. Symphony Insta-FB Omnichannel AI & Lead Profiler (symphonyinstafb, 16 nodes):
+   - Instagram & Facebook DM sales agent for Symphony Furniture with 5s static-data deduplication, 12-RPM sliding rate limiter, MediaFX audio-to-MP3 transcoding for voice messages, native Gemini multimodal understanding across 7 languages (English, Malayalam, Manglish, Tamil, Hindi, Kannada, Telugu), 12-turn conversation history, retry-on-fail resilience, and non-blocking post-reply Gemini Lead Profiler scoring leads (Hot 8-10, Warm 5-7, Cold 1-4, Needs Human) into Google Sheets CRM.
+3. TDPCS WhatsApp Appointment Booking & Lifecycle Engine (tdpcs-whatsapp-entry, 28 nodes):
+   - Enterprise booking engine for Thrissur District Police Co-operative Society: extracts 1-7 digit member PEN IDs, validates against live Google Sheets CSV member directory, creates expiring Supabase booking_links rows (2h book / 24h manage), sends interactive WhatsApp CTA buttons, routes 5 Supabase lifecycle webhooks (booked, rescheduled, cancelled, time_changed, no_show) with loan-specific warnings and dual customer/admin WhatsApp notifications, runs daily 02:00 IST Supabase RPC calendar auto-generation (60 days ahead) & 4-month purge, hourly 6 PM IST reminder schedules, and global Error Alert Trigger alerts.
+4. Navya Bakers AI Commerce, Live Catalog & Cake Visualizer Bot (navya-bot, 35+ nodes):
+   - Multi-agent WhatsApp commerce & vision bot across 50+ Kerala outlets: transcribes multilingual voice notes via Gemini 2.5 Flash, uses a LangChain Router Agent + 15-min scheduled sub-workflow catalog sync, custom Levenshtein fuzzy SKU/price matcher, 5-language response translator, unlisted-item memory escalation to branches, and an AI Cake Visualizer agent combining customer photo uploads + cake choice via Gemini Image Preview and Cloudinary upload back to WhatsApp.
 `;
 
     // 3. Conversational & strictly-grounded system instruction
@@ -464,11 +474,16 @@ function generateGroundedResponse(
     q.includes("automation") ||
     q.includes("bot") ||
     q.includes("n8n") ||
+    q.includes("workflow") ||
+    q.includes("symphony") ||
+    q.includes("navya") ||
+    q.includes("tdpcs") ||
+    q.includes("ads") ||
     q.includes("agent") ||
     q.includes("rag") ||
     q.includes("llm")
   ) {
-    return `As Lead AI Automation Developer at IntelliJohn Labs, Shahariyas has shipped 50+ agentic and non-agentic n8n workflows for 20+ clients across WhatsApp, Instagram, and Facebook — including RAG chatbots on OpenAI and Gemini that helped capture 200+ leads!`;
+    return `Shahariyas has engineered production n8n architectures including: (1) a Competitor Meta Ads Audit & Google Slides/.pptx generator via Firecrawl, Apify & Multimodal Gemini; (2) Symphony's Insta-FB omnichannel voice/text bot with 12-RPM limits & Google Sheets lead scoring; (3) TDPCS's 28-node Supabase + WhatsApp booking lifecycle engine with 6 PM IST reminders & error triggers; and (4) Navya Bakers' 35+ node multi-agent commerce & Gemini cake photo visualizer bot!`;
   }
 
   // Default grounded response
@@ -484,6 +499,34 @@ function detectAction(
   profile: any
 ): { type: "scroll" | "email" | "resume" | "call" | "link"; target?: string; label: string } | undefined {
   const combined = (query + " " + reply).toLowerCase();
+  const qLower = query.toLowerCase();
+
+  if (
+    (qLower.includes("contact") || qLower.includes("hire") || qLower.includes("message") || qLower.includes("reach")) &&
+    combined.includes("whatsapp")
+  ) {
+    const cleanPhone = (profile.phone || "").replace(/[^0-9]/g, "");
+    return {
+      type: "link",
+      target: `https://wa.me/${cleanPhone}`,
+      label: `Chat on WhatsApp (${profile.phone})`,
+    };
+  }
+
+  if (
+    qLower.includes("n8n") ||
+    qLower.includes("workflow") ||
+    qLower.includes("symphony") ||
+    qLower.includes("navya") ||
+    qLower.includes("tdpcs") ||
+    qLower.includes("ads")
+  ) {
+    return {
+      type: "scroll",
+      target: "#n8n-workflows",
+      label: "Inspect n8n Workflows",
+    };
+  }
 
   if (combined.includes("whatsapp")) {
     const cleanPhone = (profile.phone || "").replace(/[^0-9]/g, "");
